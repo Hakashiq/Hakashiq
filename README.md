@@ -18,7 +18,7 @@ I build REST APIs and full-stack web applications with **Java, Spring Boot, Reac
 - Final-year B.Tech Information Technology student at Sri Shakthi Institute of Engineering and Technology, Coimbatore.
 - Backend-first: Spring Boot, Spring Security (JWT), Spring Data JPA, MySQL, Redis.
 - Full-stack capable: React frontends wired to my own REST APIs.
-- 250+ LeetCode problems solved in Java across arrays, strings, trees, graphs, DP, and more. <!-- TODO: add your LeetCode profile link -->
+- 270+ LeetCode problems solved in Java across arrays, strings, trees, graphs, DP, and more. <a href="https://leetcode.com/u/Al-haq07h/"></a>
 
 ## Tech Stack
 
