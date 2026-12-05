@@ -27,7 +27,7 @@ I build REST APIs and full-stack web applications with **Java, Spring Boot, Reac
 | **Languages** | Java (primary), JavaScript, TypeScript, SQL, Python (basics) |
 | **Backend** | Spring Boot, Spring Security, Spring Data JPA / Hibernate, REST APIs, JWT |
 | **Frontend** | React, HTML5, CSS3 |
-| **Databases & Caching** | MySQL, MongoDB, Redis |
+| **Databases & Caching** | MySQL, Redis |
 | **Testing** | JUnit, Mockito |
 | **Tools** | Git, GitHub, Maven, Postman, IntelliJ IDEA |
 
