@@ -117,7 +117,7 @@ Final-year B.Tech IT (2027). Open to Backend Developer / SDE / Full-Stack Develo
 - Introduction to Java Spring Framework 101 (Simplilearn SkillUp, August 2026)
 
 ## Achievements
-- Solved 270+ LeetCode problems across arrays, linked lists, trees, graphs, dynamic programming and greedy ([username: Alhaq07h](https://leetcode.com/u/Alhaq07h/))
+- Solved 270+ LeetCode problems across arrays, linked lists, trees, graphs, dynamic programming and greedy ([username: Al-haq07h](https://leetcode.com/u/Al-haq07h/))
 - Selected for the Smart India Hackathon (SIH) intercollege round (backend role)
 - Winner, Anna University Inter-Zonal Kho Kho Tournament (2023–2024)
 
