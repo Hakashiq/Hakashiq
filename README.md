@@ -1,114 +1,132 @@
-# Hi, I'm Hak Ashiq M
+# Hak Ashiq M
 
-### Java Backend & Full-Stack Developer · B.Tech IT, Class of 2027
+**Backend and full-stack developer (Java).** I build Spring Boot services and the React apps on top of them, and I focus on the parts that break in production: concurrency, auth, caching, rate limiting.
 
-I build REST APIs and full-stack web applications with **Java, Spring Boot, React, and MySQL**. I care about clean layered architecture, correct business rules (validation, concurrency, access control), and well-tested code.
+Final-year B.Tech IT (2027). Open to Backend Developer / SDE / Full-Stack Developer roles.
 
-**Open to:** Java Backend Developer / SDE / Full-Stack roles and internships.
+[LinkedIn](https://linkedin.com/in/hak-ashiq-763699375) · [Portfolio](https://hakashiq.github.io/Portfolio/) · [LeetCode](https://leetcode.com/u/Alhaq07h/) · [thakashiq@gmail.com](mailto:thakashiq@gmail.com)
 
-<p align="left">
-  <a href="https://github.com/Hakashiq"><img src="https://img.shields.io/badge/GitHub-Hakashiq-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
-  <a href="https://linkedin.com/in/hak-ashiq-763699375"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <a href="https://hakashiq.github.io/Portfolio/"><img src="https://img.shields.io/badge/Portfolio-Visit-6C63FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"></a>
-  <a href="mailto:thakashiq@gmail.com"><img src="https://img.shields.io/badge/Email-thakashiq@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
-</p>
+---
 
-## About
+## The numbers (all verifiable in the repos below)
 
-- Final-year B.Tech Information Technology student at Sri Shakthi Institute of Engineering and Technology, Coimbatore.
-- Backend-first: Spring Boot, Spring Security (JWT), Spring Data JPA, MySQL, Redis.
-- Full-stack capable: React frontends wired to my own REST APIs.
-- 270+ LeetCode problems solved in Java across arrays, strings, trees, graphs, DP, and more. <a href="https://leetcode.com/u/Al-haq07h/"></a>
+| | |
+|---|---|
+| REST endpoints built | **129** across 3 backends (57 + 67 + 5) |
+| JPA entities modeled | **37** (22 + 12 + 3) |
+| Automated tests | **74** (50 in InterviewIQ, 24 in Bidding Service) |
+| Docker services orchestrated | **6** behind Nginx |
+| LeetCode | **270+** problems solved |
 
-## Tech Stack
+---
+
+## Hard problems I solved, and how
+
+### 1. Two users booking the same item at the same time
+**Project:** RentTech
+**Problem:** a rental can move through 6 statuses, and two requests for overlapping dates can arrive simultaneously.
+**Solution:** `PESSIMISTIC_WRITE` locking plus `@Version` optimistic locking, with date-overlap validation across the 3 states that hold inventory (`ACCEPTED`, `PAYMENT_PENDING`, `CONFIRMED`).
+**Proof:** <!-- TODO: link the exact service class / test that covers double-booking -->
+
+### 2. A JWT must stop working the moment the user logs out
+**Project:** InterviewIQ
+**Problem:** stateless JWTs stay valid until they expire.
+**Solution:** 24h access / 7d refresh rotation, with the SHA-256 hash of the token revoked in Redis on logout, so revocation takes effect immediately.
+**Proof:** <!-- TODO: link the filter / logout handler -->
+
+### 3. Rate limiting that can't be raced
+**Project:** InterviewIQ
+**Problem:** check-then-increment rate limiters break under concurrent requests.
+**Solution:** atomic Lua scripts in Redis enforcing limits on 10 routes.
+**Proof:** <!-- TODO: link the Lua script -->
+
+### 4. Sealed bids must stay sealed
+**Project:** Bidding Service
+**Problem:** two bidding models (open auction: highest wins; sealed tender: lowest wins) with different visibility rules.
+**Solution:** 5 transactional rules (positive-bid checks, creator self-bid blocking, sealed-bid privacy, earliest-timestamp tie-breaking, `Clock`-based deadlines), with a `BidHistory` audit trail for sealed tenders.
+**Proof:** 23 JUnit/Mockito tests covering deadline boundaries and privacy. <!-- TODO: link the test class -->
+
+### 5. Real-time chat that is actually secured (full-stack)
+**Project:** RentTech
+**Problem:** renters and owners need live messaging, and a socket connection must be authenticated just like a REST call.
+**Solution:** STOMP/SockJS chat with JWT-secured connections and read receipts, consumed by the React frontend.
+**Proof:** <!-- TODO: link the WebSocket config / interceptor and the React chat component -->
+
+---
+
+## Projects
+
+### [InterviewIQ: AI Mock Interview & Resume Intelligence Platform](https://github.com/Hakashiq/Interview-IQ) · [Live](https://interviewiq-frontend-inwa.onrender.com)
+`Java` `Spring Boot` `FastAPI` `Python` `MySQL` `Redis` `React` `Docker` `Nginx`
+
+- 3-tier platform with 5-dimension ATS resume scoring and 3-strike webcam proctoring.
+- Spring Boot backend: 9 controllers, 57 endpoints, 22 JPA entities, 3-role RBAC.
+- 5 Redis TTL caches (5-30 min) for repeat lookups; 7 FastAPI LLM endpoints.
+- Lazy MySQL persistence across 38,352 colleges.
+- 6 Docker services behind Nginx; 50 automated tests.
+
+### [RentTech: Peer-to-Peer Electronics Rental Marketplace](https://github.com/Hakashiq/RentTech-Rental-Marketplace) · [Live](https://rent-tech-rental-marketplace.vercel.app)
+`Java` `Spring Boot` `Spring Security` `Spring Data JPA` `MySQL` `WebSockets` `React`
+
+- 15 controllers, 67 endpoints, 12 JPA entities.
+- KYC-gated listings and Haversine geospatial search.
+- Real-time STOMP/SockJS chat, JWT-secured, with read receipts.
+- 6-rule user risk-scoring engine and 15 automated HTML email templates.
+- 11 database indexes across chat, notification, and payment tables.
+
+### [Bidding Service Backend](https://github.com/Hakashiq/Bidding-Service-Backend-Application)
+`Java` `Spring Boot` `Spring Data JPA` `MySQL` `Maven` `JUnit` `Mockito`
+
+- 3 controllers, 5 endpoints, 3 JPA entities; layered architecture with DTOs.
+- Standardized JSON error handling (400) across 5 exception types via `@RestControllerAdvice`; `Pageable` queries.
+- 23 JUnit/Mockito tests plus 1 context test.
+
+---
+
+## Technologies I know
 
 | Area | Technologies |
 |---|---|
-| **Languages** | Java (primary), JavaScript, TypeScript, SQL, Python (basics) |
-| **Backend** | Spring Boot, Spring Security, Spring Data JPA / Hibernate, REST APIs, JWT |
-| **Frontend** | React, HTML5, CSS3 |
-| **Databases & Caching** | MySQL, Redis |
+| **Languages** | Java, Python, SQL, JavaScript |
+| **Backend & Frameworks** | Spring Boot, Spring Security, Spring Data JPA, Hibernate, FastAPI, WebSockets |
+| **Frontend & UI** | React, Tailwind CSS, Vite |
+| **APIs, Auth & Integrations** | REST API design, JWT authentication, LLM API integration |
+| **Databases & Caching** | MySQL, Redis, H2 |
+| **DevOps & Tools** | Docker, Docker Compose, Nginx, Render, Vercel, Maven, Git, GitHub, Postman |
 | **Testing** | JUnit, Mockito |
-| **Tools** | Git, GitHub, Maven, Postman, IntelliJ IDEA |
+| **Core CS** | Data Structures & Algorithms, OOP, DBMS |
 
-## Featured Projects
+### Where each one is used
 
-### [InterviewIQ: AI-Assisted Mock Interview Platform](https://github.com/Hakashiq/Interview-IQ)
+| Skill | Used in |
+|---|---|
+| Spring Security, JWT, RBAC | InterviewIQ (3 roles, refresh rotation), RentTech |
+| Redis (caching, rate limiting, token revocation) | InterviewIQ |
+| Concurrency control (pessimistic + optimistic locking) | RentTech |
+| WebSockets (STOMP/SockJS) | RentTech |
+| Docker, Docker Compose, Nginx | InterviewIQ (6 services) |
+| FastAPI, LLM API integration | InterviewIQ (7 endpoints) |
+| JUnit, Mockito | Bidding Service, InterviewIQ |
+| React, Tailwind, Vite | InterviewIQ, RentTech |
 
-Full-stack platform for resume analysis, skill assessment, AI-driven mock interviews, and personalized learning recommendations.
+---
 
-**Stack:** Java, Spring Boot, React, MySQL, Redis, FastAPI, LLM APIs
+## Education
 
-- Designed REST APIs using a layered Spring Boot architecture (controller, service, repository).
-- Integrated an AI service (FastAPI + LLM APIs) for resume analysis and answer evaluation.
-- Cached repeated lookups in Redis to cut redundant database and AI calls. <!-- TODO: add a measured result, e.g. "reduced average response time from X ms to Y ms" -->
+- **B.Tech, Information Technology** (2023-2027): Sri Shakthi Institute of Engineering and Technology, Coimbatore
+- **Higher Secondary Certificate (HSC)** (2023): Dhanish Matriculation Higher Secondary School, Chennai
 
-[Live Demo](https://interviewiq-frontend-inwa.onrender.com) · [Repository](https://github.com/Hakashiq/Interview-IQ)
+## Certifications
 
-### [Bidding Service: Auction Backend](https://github.com/Hakashiq/Bidding-Service-Backend-Application)
-
-Java backend supporting **open auctions** and **sealed tenders** through REST APIs.
-
-**Stack:** Java, Spring Boot, Spring Data JPA, Hibernate, MySQL, Maven, JUnit, Mockito
-
-- Implemented event creation, bid submission, and closing-time validation.
-- Modeled open-auction bids and sealed-tender bids separately, with revision history for sealed tenders.
-- Enforced bid visibility rules (sealed bids stay private until close) and winner-selection logic.
-- Wrote automated tests for bidding rules, deadline boundaries, and sealed-tender privacy.
-
-[Repository](https://github.com/Hakashiq/Bidding-Service-Backend-Application)
-
-### [RentTech: Equipment Rental Marketplace](https://github.com/Hakashiq/RentTech-Rental-Marketplace)
-
-Peer-to-peer equipment rental marketplace with booking, availability, and conflict detection.
-
-**Stack:** Java, Spring Boot, Spring Security, JWT, Spring Data JPA, MySQL, React
-
-- Implemented booking validation with overlapping-date conflict checks.
-- Secured endpoints with Spring Security and JWT authentication.
-- Added database indexes to speed up equipment search and filtering.
-- Built the React frontend against the REST API.
-
-[Live Demo](https://rent-tech-rental-marketplace.vercel.app) · [Repository](https://github.com/Hakashiq/RentTech-Rental-Marketplace)
-
-### [ReachInBox: Email Scheduler](https://github.com/Hakashiq/ReachInBox-Email-Scheduler)
-
-Email scheduling project covering scheduled jobs, background processing, and delivery workflows.
-
-**Stack:** React, TypeScript, Redis, BullMQ
-
-[Repository](https://github.com/Hakashiq/ReachInBox-Email-Scheduler)
-
-### [Personal Portfolio](https://github.com/Hakashiq/Portfolio)
-
-Personal site with my background, skills, and projects. [Visit](https://hakashiq.github.io/Portfolio/)
-
-## Problem Solving
-
-<p>
-  <img src="https://img.shields.io/badge/LeetCode-250%2B%20Solved-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="250+ LeetCode problems solved">
-  <img src="https://img.shields.io/badge/Language-Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java">
-</p>
-
-Regular DSA practice in Java, with a focus on recognizing patterns (two pointers, sliding window, DP, graph traversal) and analyzing time and space complexity.
-
-## Currently Working On
-
-- Deepening Spring Boot: security, testing, and maintainable architecture.
-- Strengthening DSA for technical interviews.
-- Building backend projects with production-style concerns (validation, caching, error handling).
+- Java Course: Mastering the Fundamentals (Scaler)
+- Introduction to Java Spring Framework 101 (Simplilearn SkillUp, August 2026)
 
 ## Achievements
 
-- Selected for the Smart India Hackathon intercollege round.
-- Winner, Anna University Inter-Zonal Kho Kho Tournament (2023-2024).
+- Solved 270+ LeetCode problems across arrays, linked lists, trees, graphs, dynamic programming and greedy ([username: Alhaq07h](https://leetcode.com/u/Alhaq07h/))
+- Selected for the Smart India Hackathon (SIH) intercollege round (backend role)
+- Winner, Anna University Inter-Zonal Kho Kho Tournament (2023-2024)
 
-## Let's Connect
+## Contact
 
-Interested in Java backend and full-stack roles, and in learning from real engineering problems. Reach me on [LinkedIn](https://linkedin.com/in/hak-ashiq-763699375) or at [thakashiq@gmail.com](mailto:thakashiq@gmail.com).
-
-<div align="center">
-
-Learning through building. Improving through practice.
-
-</div>
+[LinkedIn](https://linkedin.com/in/hak-ashiq-763699375) · [GitHub](https://github.com/Hakashiq) · [Portfolio](https://hakashiq.github.io/Portfolio/) · [thakashiq@gmail.com](mailto:thakashiq@gmail.com)
