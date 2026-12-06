@@ -4,7 +4,7 @@ Backend and full-stack developer (Java). I build Spring Boot services and the Re
 
 Final-year B.Tech IT (2027). Open to Backend Developer / SDE / Full-Stack Developer roles.
 
-[LinkedIn](https://linkedin.com/in/hak-ashiq-763699375) · [Portfolio](https://hakashiq.github.io/Portfolio/) · [LeetCode](https://leetcode.com/u/Alhaq07h/) · [thakashiq@gmail.com](mailto:thakashiq@gmail.com)
+[LinkedIn](https://linkedin.com/in/hak-ashiq-763699375) · [Portfolio](https://hakashiq.github.io/Portfolio/) · [LeetCode](https://leetcode.com/u/Al-haq07h/) · [thakashiq@gmail.com](mailto:thakashiq@gmail.com)
 
 ---
 
